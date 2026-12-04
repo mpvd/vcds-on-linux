@@ -1,0 +1,10 @@
+# Ross-Tech HEX-V2 (USB HID 0483:a0cb): give the logged-in user (uaccess) and group plugdev access for Wine/Bottles.
+# Keep the file number below 73, otherwise the uaccess tag is not applied.
+# Install: sudo cp 70-vcds-hexv2.rules /etc/udev/rules.d/ && sudo udevadm control --reload && sudo udevadm trigger
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="0483", ATTRS{idProduct}=="a0cb", MODE="0660", GROUP="plugdev", TAG+="uaccess"
+
+# Optional, only if the connection drops (USB autosuspend): keep the adapter powered.
+#SUBSYSTEM=="usb", ATTR{idVendor}=="0483", ATTR{idProduct}=="a0cb", ATTR{power/control}="on"
+
+# Note: 0483 is the STMicroelectronics vendor ID, not exclusive to Ross-Tech. During a firmware update the adapter
+# may enumerate with a different product ID that this rule does not cover.

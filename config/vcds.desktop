@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=VCDS
+Comment=Vehicle diagnostics with HEX-V2 (Bottles/Wine)
+# Starts the program "VCDS" of the bottle "VCDS" (add VCDS.EXE as a program in Bottles first).
+Exec=flatpak run --command=bottles-cli com.usebottles.bottles run -b VCDS -p VCDS
+# Optional: an icon extracted from VCDS.EXE, e.g. ~/.local/share/icons/vcds.ico (use an absolute path)
+Icon=applications-utilities
+Categories=Utility;
+StartupWMClass=vcds.exe
+Terminal=false
