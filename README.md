@@ -103,8 +103,17 @@ a login before relying on it. Switching 11.0 → 11.22 → 11.18 on the same pre
 
 Config (VCIConfig.exe) manages the **interface**, not the car: registration/activation, **firmware update**, VIN upgrade, WLAN settings
 (HEX-NET only). Day-to-day work does not need it, but a VCDS update often asks for new interface firmware, which is installed via Config.
-Wine 11.13–11.18 handles both. **Do not run a firmware update on Wine ≤ 11.12:** the HID write bug (cause 1) would very likely corrupt the
-multi-part transfer as well – untested, but not worth risking the interface.
+Wine 11.13–11.18 handles both. **Firmware updates on Wine ≤ 11.12:** we have not tested this. A user in the
+[Ross-Tech forum](https://forums.ross-tech.com/index.php?threads/52417/) reports a successful HEX-V2 firmware update under Wine 11.0, and
+Ross-Tech considers it safe to try in most cases – but since cause 1 affects long HID transfers, a Wine version from 11.13 on is the safer
+choice.
+
+## Ross-Tech is working on it
+
+Ross-Tech staff confirmed the Security Access problem under Wine in the forum thread
+[Debian Linux Success](https://forums.ross-tech.com/index.php?threads/52417/) (November 2026) and announced a fix in VCDS's HID send routines
+for the next beta (2026-12-01), which is also meant to cover the SFD token transmission. Once that beta is out, older Wine versions should
+work for Security Access too. Ross-Tech does not officially support Wine, but is happy to hear what works.
 
 ## Cause 1: HID write byte count (Wine ≤ 11.12) – breaks Security Access
 

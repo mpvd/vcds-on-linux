@@ -104,8 +104,18 @@ prüfen. Der Wechsel 11.0 → 11.22 → 11.18 auf demselben Prefix lief hier ohn
 
 Config (VCIConfig.exe) verwaltet das **Interface**, nicht das Auto: Registrierung/Aktivierung, **Firmware-Update**, VIN-Erweiterung,
 WLAN (nur HEX-NET). Für die tägliche Arbeit braucht man es nicht, aber ein VCDS-Update verlangt oft neue Interface-Firmware, und die kommt
-über Config. Wine 11.13–11.18 kann beides. **Kein Firmware-Update mit Wine ≤ 11.12:** Der HID-Schreibfehler (Ursache 1) würde sehr
-wahrscheinlich auch die mehrteilige Übertragung verfälschen – ungetestet, aber das Risiko für das Interface lohnt nicht.
+über Config. Wine 11.13–11.18 kann beides. **Firmware-Updates mit Wine ≤ 11.12:** von uns nicht getestet. Ein Nutzer im
+[Ross-Tech-Forum](https://forums.ross-tech.com/index.php?threads/52417/) berichtet von einem erfolgreichen HEX-V2-Firmware-Update unter
+Wine 11.0, und Ross-Tech hält es in den meisten Fällen für unbedenklich – da Ursache 1 aber lange HID-Übertragungen betrifft, ist eine
+Wine-Version ab 11.13 die sicherere Wahl.
+
+## Ross-Tech arbeitet daran
+
+Ross-Tech hat das Problem mit der Zugangsberechtigung unter Wine im Forums-Thread
+[Debian Linux Success](https://forums.ross-tech.com/index.php?threads/52417/) bestätigt (November 2026) und am 01.12.2026 einen Fix in den
+HID-Senderoutinen von VCDS für die nächste Beta angekündigt, der auch die Übertragung von SFD-Tokens abdecken soll. Sobald diese Beta da ist,
+sollte die Zugangsberechtigung auch mit älteren Wine-Versionen funktionieren. Offiziell unterstützt Ross-Tech Wine nicht, freut sich aber über
+Rückmeldungen, was funktioniert.
 
 ## Ursache 1: HID-Schreibfehler (Wine ≤ 11.12) – Zugangsberechtigung scheitert
 
