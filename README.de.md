@@ -151,6 +151,9 @@ Sehr wahrscheinliche Ursache: Commit [`1e3979f`](https://github.com/wine-mirror/
 andere Änderung an `syslink.c` nur eine Variable auf null; genauer eingrenzen ließ es sich nicht, weil die 11.20-Builds hier nicht starteten.
 `syslink.c` ist in 11.23 und 12.0-rc1 unverändert, die sind also vermutlich ebenfalls betroffen.
 **Bei Wine gemeldet als [Bug 60937](https://bugs.winehq.org/show_bug.cgi?id=60937).**
+Vom Wine-Entwickler in Bug 60937 bestätigt: Die vorhandenen Tests deckten den Fall nicht ab, in dem das Steuerelement nur eine
+Breite und Höhe von 1 hat; dann verbraucht die Schleife in `SYSLINK_Render` kein Zeichen und läuft endlos. Ein Patch ist in Vorbereitung
+([Merge-Request 12907](https://gitlab.winehq.org/wine/wine/-/merge_requests/12907)).
 
 ## Fehlersuche
 

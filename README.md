@@ -150,6 +150,9 @@ Most likely cause: commit [`1e3979f`](https://github.com/wine-mirror/wine/commit
 change to `syslink.c` just initializes a variable; a bisect was not possible because the 11.20 builds did not start here.
 `syslink.c` is unchanged in 11.23 and 12.0-rc1, so those are presumably affected too.
 **Reported upstream as [Wine bug 60937](https://bugs.winehq.org/show_bug.cgi?id=60937).**
+Confirmed by the Wine developer in bug 60937: the existing tests did not cover the case where the control has only a width and
+height of 1; then the loop in `SYSLINK_Render` does not consume any character and loops forever. A patch is in preparation
+([merge request 12907](https://gitlab.winehq.org/wine/wine/-/merge_requests/12907)).
 
 ## Troubleshooting
 
