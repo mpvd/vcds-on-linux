@@ -31,7 +31,7 @@ gefunden haben.
 | bis 11.12 – z. B. `soda-11.0`, Standard in Bottles | ❌ **scheitert** mit „Error FFFFFF91“ | ✅ geht | HID-Schreibfehler in Wine (Ursache 1) | getestet mit 11.0 |
 | **11.13 – 11.18** | ✅ **geht** | ✅ **geht** | keiner der beiden Fehler | **getestet mit 11.18 – empfohlen** |
 | 11.19 – 11.20 | sollte gehen | sollte gehen | laut Quelltext keiner der beiden Fehler | hier nicht nutzbar: die Kron4ek-Builds 11.20 stürzen auf dem Testsystem schon beim Start ab (im `wine-preloader`); 11.19 nicht probiert |
-| ab 11.21 – z. B. 11.22-staging | ✅ geht | ❌ **hängt** – kein Fenster, 100 % CPU | SysLink-Regression in Wine (Ursache 2) | getestet mit 11.22 |
+| ab 11.21 – z. B. 11.22-staging | ✅ geht | ❌ **hängt** – kein Fenster, 100 % CPU | SysLink-Regression in Wine (Ursache 2, [Bug 60937](https://bugs.winehq.org/show_bug.cgi?id=60937)) | getestet mit 11.22 |
 
 Alles andere (Scans, Fehlerspeicher, Messwerte, Codierung, Anpassung ohne Login) lief mit jeder Version, die wir starten konnten.
 
@@ -129,11 +129,16 @@ In Wine behoben ab **11.13** durch Commit
 
 ## Ursache 2: SysLink-Regression (Wine ≥ 11.21) – Options → Config hängt
 
-VCIConfig enthält ein SysLink-Steuerelement mit dem Text `<A HREF="http://www.ross-tech.com/privacy.php">privacy policy.</A>`. Seit Commit
-[`1e3979f`](https://github.com/wine-mirror/wine/commit/1e3979fd3ce8696ca3f8887d97a46386f044895c)
-„comctl32_v6: Don't skip BreakChar in SYSLINK_Render.“ (26.10.2026, erstmals in Wine 11.21) kommt die Zeilenumbruch-Schleife in
-`SYSLINK_Render` bei diesem Text nicht mehr voran; VCIConfig läuft mit 100 % CPU, bevor sein Fenster erscheint. Mit `WINEDEBUG=+syslink`
-ist der letzte Eintrag `SYSLINK_ParseText` dieses Textes; mit Wine 11.18 arbeitet dasselbe Steuerelement normal weiter.
+VCIConfig enthält ein SysLink-Steuerelement mit dem Text `<A HREF="http://www.ross-tech.com/privacy.php">privacy policy.</A>`. Seit Wine
+11.21 kommt die Zeilenumbruch-Schleife in `SYSLINK_Render` bei diesem Text nicht mehr voran; VCIConfig läuft mit 100 % CPU, bevor sein
+Fenster erscheint. Mit `WINEDEBUG=+syslink` ist der letzte Eintrag `SYSLINK_ParseText` dieses Textes; mit Wine 11.18 arbeitet dasselbe
+Steuerelement normal weiter.
+
+Sehr wahrscheinliche Ursache: Commit [`1e3979f`](https://github.com/wine-mirror/wine/commit/1e3979fd3ce8696ca3f8887d97a46386f044895c)
+„comctl32_v6: Don't skip BreakChar in SYSLINK_Render.“ (26.10.2026, erstmals in Wine 11.21). Zwischen 11.18 und 11.22 setzt die einzige
+andere Änderung an `syslink.c` nur eine Variable auf null; genauer eingrenzen ließ es sich nicht, weil die 11.20-Builds hier nicht starteten.
+`syslink.c` ist in 11.23 und 12.0-rc1 unverändert, die sind also vermutlich ebenfalls betroffen.
+**Bei Wine gemeldet als [Bug 60937](https://bugs.winehq.org/show_bug.cgi?id=60937).**
 
 ## Fehlersuche
 

@@ -31,7 +31,7 @@ details we found along the way.
 | up to 11.12 – e.g. `soda-11.0`, Bottles' default | ❌ **fails** with "Error FFFFFF91" | ✅ works | HID write bug in Wine (cause 1) | tested with 11.0 |
 | **11.13 – 11.18** | ✅ **works** | ✅ **works** | neither bug present | **tested with 11.18 – recommended** |
 | 11.19 – 11.20 | should work | should work | neither bug present in the source code | not usable here: the Kron4ek 11.20 builds crash at start-up (in `wine-preloader`) on the test system; 11.19 not tried |
-| from 11.21 – e.g. 11.22-staging | ✅ works | ❌ **hangs** – no window, 100 % CPU | SysLink regression in Wine (cause 2) | tested with 11.22 |
+| from 11.21 – e.g. 11.22-staging | ✅ works | ❌ **hangs** – no window, 100 % CPU | SysLink regression in Wine (cause 2, [bug 60937](https://bugs.winehq.org/show_bug.cgi?id=60937)) | tested with 11.22 |
 
 Everything else (scans, fault codes, measuring values, coding, adaptation without login) worked with every version we could start.
 
@@ -129,11 +129,16 @@ Fixed upstream in **Wine 11.13** by commit
 
 ## Cause 2: SysLink regression (Wine ≥ 11.21) – breaks Options → Config
 
-VCIConfig contains a SysLink control with the text `<A HREF="http://www.ross-tech.com/privacy.php">privacy policy.</A>`. Since commit
-[`1e3979f`](https://github.com/wine-mirror/wine/commit/1e3979fd3ce8696ca3f8887d97a46386f044895c)
-*"comctl32_v6: Don't skip BreakChar in SYSLINK_Render."* (2026-10-26, first in Wine 11.21) the line-break loop in `SYSLINK_Render`
-no longer advances for this text, so VCIConfig spins at 100 % CPU before its window appears. With `WINEDEBUG=+syslink` the last trace
-line is `SYSLINK_ParseText` of that string; with Wine 11.18 the same control continues normally.
+VCIConfig contains a SysLink control with the text `<A HREF="http://www.ross-tech.com/privacy.php">privacy policy.</A>`. Since Wine
+11.21 the line-break loop in `SYSLINK_Render` no longer advances for this text, so VCIConfig spins at 100 % CPU before its window
+appears. With `WINEDEBUG=+syslink` the last trace line is `SYSLINK_ParseText` of that string; with Wine 11.18 the same control
+continues normally.
+
+Most likely cause: commit [`1e3979f`](https://github.com/wine-mirror/wine/commit/1e3979fd3ce8696ca3f8887d97a46386f044895c)
+*"comctl32_v6: Don't skip BreakChar in SYSLINK_Render."* (2026-10-26, first in Wine 11.21). Between 11.18 and 11.22 the only other
+change to `syslink.c` just initializes a variable; a bisect was not possible because the 11.20 builds did not start here.
+`syslink.c` is unchanged in 11.23 and 12.0-rc1, so those are presumably affected too.
+**Reported upstream as [Wine bug 60937](https://bugs.winehq.org/show_bug.cgi?id=60937).**
 
 ## Troubleshooting
 
