@@ -114,6 +114,8 @@ Ross-Tech staff confirmed the Security Access problem under Wine in the forum th
 [Debian Linux Success](https://forums.ross-tech.com/index.php?threads/52417/) (November 2026) and announced a fix in VCDS's HID send routines
 for the next beta (2026-12-01), which is also meant to cover the SFD token transmission. Once that beta is out, older Wine versions should
 work for Security Access too. Ross-Tech does not officially support Wine, but is happy to hear what works.
+The root cause described here was posted in the same thread
+([reply of 2026-12-05](https://forums.ross-tech.com/index.php?threads/52417/post-465949)).
 
 ## Cause 1: HID write byte count (Wine ≤ 11.12) – breaks Security Access
 

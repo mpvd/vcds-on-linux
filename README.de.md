@@ -116,6 +116,8 @@ Ross-Tech hat das Problem mit der Zugangsberechtigung unter Wine im Forums-Threa
 HID-Senderoutinen von VCDS für die nächste Beta angekündigt, der auch die Übertragung von SFD-Tokens abdecken soll. Sobald diese Beta da ist,
 sollte die Zugangsberechtigung auch mit älteren Wine-Versionen funktionieren. Offiziell unterstützt Ross-Tech Wine nicht, freut sich aber über
 Rückmeldungen, was funktioniert.
+Die hier beschriebene Ursache steht als Antwort im selben Thread
+([Beitrag vom 05.12.2026](https://forums.ross-tech.com/index.php?threads/52417/post-465949)).
 
 ## Ursache 1: HID-Schreibfehler (Wine ≤ 11.12) – Zugangsberechtigung scheitert
 
